@@ -1,0 +1,27 @@
+# Core
+mlflow==2.13.0
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.0
+xgboost==2.0.3
+pyyaml==6.0.1
+pytest==8.2.0
+
+# Tabular
+openpyxl==3.1.2               
+
+# Image processing
+Pillow==10.3.0                 
+torchvision==0.17.2            
+torch==2.2.2                   
+opencv-python==4.9.0.80        
+
+# Text processing
+nltk==3.8.1                    
+transformers==4.40.0           
+sentence-transformers==2.7.0   
+scikit-learn==1.5.0            
+
+# Visualization
+matplotlib==3.9.0
+seaborn==0.13.2

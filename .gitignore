@@ -1,0 +1,98 @@
+# Environment
+venv/
+ENV/
+env/
+.venv
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+.project
+.pydevproject
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# MLflow
+mlruns/
+.mlflow/
+*.pkl
+*.joblib
+runs/
+
+# Data
+data/raw/
+data/processed/
+*.csv
+*.xlsx
+*.xls
+*.json
+!configs/*.json
+!configs/*.yaml
+
+# Notebooks
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+launch.json
+settings.json
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Artifacts
+artifacts/
+models/
+
+# Config with secrets (if used)
+.secrets.yaml
+.credentials

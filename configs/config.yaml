@@ -1,0 +1,85 @@
+project:
+  name: "MLFlow_Orchestrator"
+  experiment_name: "sentiment_analysis"
+
+data:
+  type: "tabular"
+
+  tabular:
+    raw_path: "data/raw/Tabular/"
+    filename: "training.1600000.processed.noemoticon.csv"
+    processed_path: "data/processed/tabular/cleaned.csv"
+    target_column: "sentiment"
+    text_column: "text"
+    test_size: 0.2
+    random_state: 42
+    has_header: false
+    column_names:
+      - "sentiment"
+      - "id"
+      - "date"
+      - "query"
+      - "user"
+      - "text"
+    supported_formats:
+      - ".csv"
+      - ".xlsx"
+      - ".json"
+
+  image:
+    raw_path: "data/raw/images/"
+    processed_path: "data/processed/images/"
+    target_column: "label"
+    test_size: 0.2
+    random_state: 42
+    image_size:
+      - 224
+      - 224
+    color_mode: "RGB"
+    supported_formats:
+      - ".jpg"
+      - ".jpeg"
+      - ".png"
+      - ".bmp"
+
+  text:
+    raw_path: "data/raw/text/dataset.json"
+    processed_path: "data/processed/text/cleaned.json"
+    target_column: "label"
+    text_column: "text"
+    test_size: 0.2
+    random_state: 42
+    max_length: 512
+    supported_formats:
+      - ".txt"
+      - ".json"
+      - ".csv"
+
+model:
+  tabular:
+    type: "LogisticRegression"
+    hyperparameters:
+      max_iter: 100
+      random_state: 42
+
+  image:
+    type: "LogisticRegression"
+    hyperparameters:
+      max_iter: 100
+      random_state: 42
+
+  text:
+    type: "TFIDFClassifier"
+    hyperparameters:
+      max_features: 500
+      ngram_range:
+        - 1
+        - 1
+      random_state: 42
+
+mlflow:
+  tracking_uri: "mlruns"
+  model_name: "sentiment_model"
+
+evaluation:
+  accuracy_threshold: 0.75
