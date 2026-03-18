@@ -4,20 +4,20 @@ A comprehensive, production-ready MLFlow-based orchestrator for training, evalua
 
 ---
 
-## 📋 Features
+## Features
 
-✅ **Multi-Modal Support**: Train on tabular, image, or text data  
-✅ **Automated Feature Engineering**: TF-IDF for text, image flattening, feature scaling  
-✅ **MLflow Integration**: Track runs, log metrics, and manage model registry  
-✅ **Model Registry**: Automatic model registration, versioning, and staging/production promotion  
-✅ **Comprehensive Testing**: Unit and integration tests included  
-✅ **Production-Ready**: Error handling, validation, logging  
-✅ **Inference Pipeline**: Load production models and make predictions  
-✅ **CLI Interface**: Easy command-line access to training and inference
+**Multi-Modal Support**: Train on tabular, image, or text data  
+**Automated Feature Engineering**: TF-IDF for text, image flattening, feature scaling  
+**MLflow Integration**: Track runs, log metrics, and manage model registry  
+**Model Registry**: Automatic model registration, versioning, and staging/production promotion  
+**Comprehensive Testing**: Unit and integration tests included  
+**Production-Ready**: Error handling, validation, logging  
+**Inference Pipeline**: Load production models and make predictions  
+**CLI Interface**: Easy command-line access to training and inference
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 MLFlow_Orchestrator/
@@ -50,7 +50,7 @@ MLFlow_Orchestrator/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Installation
 
@@ -129,7 +129,7 @@ python main.py --mode infer --input "path/to/text.txt"
 
 ---
 
-## 📊 Workflow
+## Workflow
 
 ### Training Pipeline
 
@@ -146,7 +146,7 @@ Load Production Model → Prepare Input → Predict → Decode Labels → Result
 
 ---
 
-## 🔧 Configuration
+## Configuration
 
 ### Data Types
 
@@ -177,7 +177,7 @@ Load Production Model → Prepare Input → Predict → Decode Labels → Result
 
 ---
 
-## 🧪 Testing
+## Testing
 
 Run the comprehensive test suite:
 
@@ -195,7 +195,7 @@ Tests cover:
 
 ---
 
-## 📦 Components
+## Components
 
 ### DataIngestion
 
@@ -256,8 +256,7 @@ model = registry.load_production_model()
 Manages model versions, staging, production promotion.
 
 ---
-
-## 🎯 Example: Sentiment Analysis
+## Example: Sentiment Analysis
 
 **Task**: Classify tweets as positive/neutral/negative
 
@@ -272,20 +271,20 @@ Manages model versions, staging, production promotion.
 
 ---
 
-## 🔐 MLflow Configuration
+##  MLflow Configuration
 
 Models are automatically:
 
-- ✅ Logged to runs
-- ✅ Registered with versions
-- ✅ Moved to "Staging" (if accuracy ≥ threshold)
-- ✅ Available for promotion to "Production"
+- Logged to runs
+- Registered with versions
+- Moved to "Staging" (if accuracy ≥ threshold)
+- Available for promotion to "Production"
 
 Default tracking URI: `mlruns/` (local directory)
 
 ---
 
-## 📈 Supported Metrics
+## Supported Metrics
 
 - **Accuracy**: Overall prediction correctness
 - **Precision**: True positives vs all positive predictions
@@ -295,7 +294,7 @@ Default tracking URI: `mlruns/` (local directory)
 
 ---
 
-## ⚙️ Hyperparameter Tuning
+##Hyperparameter Tuning
 
 Edit `configs/config.yaml`:
 
@@ -310,61 +309,3 @@ model:
       random_state: 42
 ```
 
-Changes take effect on next training run.
-
----
-
-## 🐛 Troubleshooting
-
-### Issue: "No supported files found"
-
-**Solution**: Ensure files are in correct folder with correct extension.
-
-### Issue: "Model not found in Production stage"
-
-**Solution**: Run training first, check if accuracy meets threshold.
-
-### Issue: "CSV encoding error"
-
-**Solution**: Module auto-tries UTF-8, CP1252, Latin-1. Check file encoding.
-
-### Issue: "No columns found"
-
-**Solution**: Update `column_names` in config if CSV has no header.
-
----
-
-## 📝 Notes
-
-- All logs are saved to console and MLflow UI
-- Processed data is saved in `data/processed/`
-- MLflow runs are stored in `mlruns/`
-- Confusion matrices and artifacts are logged automatically
-- Label encoding handles string ("positive"/"negative") and numeric (0/2/4) formats
-
----
-
-## 🤝 Contributing
-
-To extend this project:
-
-1. Add new data types in `src/data_ingestion.py`
-2. Add new models in `src/model_training.py`
-3. Add custom metrics in `src/model_evaluation.py`
-4. Update `config.yaml` schema
-
----
-
-## 📄 License
-
-This project is open-source and available for educational and commercial use.
-
----
-
-## 📧 Support
-
-For issues, suggestions, or questions, refer to the inline documentation and test files for usage examples.
-
----
-
-**Built with MLflow 2.13.0 | Scikit-Learn 1.5.0 | XGBoost 2.0.3**
